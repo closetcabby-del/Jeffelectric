@@ -20,7 +20,7 @@ test('hero has real team image, verified credentials and working CTA destination
   assert.match(hero, /src="\.\/public\/work\/jeff-team.jpg"/);
   assert.match(hero, /alt="Two Jeff Electric team members on a residential electrical project"/);
   assert.match(hero, /5\.0/);
-  assert.match(hero, /28 Google reviews/);
+  assert.match(hero, /29 Google reviews/);
   assert.match(hero, /TECL 39762/);
   assert.match(hero, /Texas Electrical Contractor License/);
   assert.match(hero, /SOUTHEAST HOUSTON/);
@@ -32,7 +32,15 @@ test('hero has real team image, verified credentials and working CTA destination
 
 test('approved testimonials and financing remain intact', () => {
   // Exact baseline hashes from approved production commit 47aa1ba.
-  assert.equal(digest(section('reviews-section').replaceAll('28 Google reviews', '13 Google reviews').replaceAll('across 28 reviews', 'across 13 reviews')), 'cc2f5afa2df4ecf3e1f7f72b59ee30ad6b6e36e20f5f2df7ce827328293f87c1');
+  const reviews = section('reviews-section');
+  assert.match(reviews, /5\.0 stars across 29 reviews/);
+  const newestReview = /^ {10}<article class="review-card">[^\n]*<strong>John Flood<\/strong>[^\n]*\n/m;
+  assert.match(reviews, newestReview);
+  const approvedReviews = reviews
+    .replace(newestReview, '')
+    .replaceAll('29 Google reviews', '13 Google reviews')
+    .replaceAll('across 29 reviews', 'across 13 reviews');
+  assert.equal(digest(approvedReviews), 'cc2f5afa2df4ecf3e1f7f72b59ee30ad6b6e36e20f5f2df7ce827328293f87c1');
   assert.equal(digest(section('financing-section')), 'b52f3c1ee0f5a4c65d0fb6ba2fa92bfc1c30bd962c01d44d517ecccf34e1e6da');
 
 });

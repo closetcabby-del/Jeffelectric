@@ -5,6 +5,10 @@ import { createPortal } from "react-dom";
 
 const reviews = [
   {
+    name: "John Flood",
+    text: "Jeff Electric made a special effort to get our repairs done same day we called.",
+  },
+  {
     name: "Joshua Ly",
     text: "I don’t usually write reviews, but Jeff’s Electric absolutely deserves it. From the moment I called, their team was professional, responsive, and genuinely cared about getting the job done right. They arrived on time, worked efficiently...",
   },

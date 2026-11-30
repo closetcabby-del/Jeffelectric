@@ -30,10 +30,12 @@ test('English headline and metadata stay English; Spanish is present in static H
 });
 
 test('translated reviews and untranslated video are labeled honestly', () => {
-  assert.equal((es.match(/Traducci\u00f3n del ingl\u00e9s/g) || []).length, 7);
+  assert.equal((es.match(/Traducci\u00f3n del ingl\u00e9s/g) || []).length, 8);
+  assert.equal((es.match(/29 reseñas en Google/g) || []).length, 2);
+  assert.match(es, /5\.0 estrellas con 29 reseñas/);
   assert.match(read('es/mobile-motion.js'), /Video en ingl\u00e9s\./);
   assert.match(read('es/mobile-motion.js'), /jeff-electric-feature-full.mp4/);
-  for (const name of ['Joshua Ly','Teresa Rainer','Stephen Evans']) assert.ok(es.includes(name));
+  for (const name of ['John Flood','Joshua Ly','Teresa Rainer','Stephen Evans']) assert.ok(es.includes(name));
 });
 
 test('Spanish local assets resolve and English-only service links are identified', () => {
