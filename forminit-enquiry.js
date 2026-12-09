@@ -54,8 +54,8 @@
       pending = false;
       button.disabled = false;
       status.textContent = es
-        ? 'No pudimos confirmar su solicitud. Revise sus datos o llame al (346) 398-4485.'
-        : 'We couldn’t confirm your request. Check your details or call (346) 398-4485.';
+        ? 'No pudimos confirmar su solicitud. Revise sus datos o llame al (346) 361-1038.'
+        : 'We couldn’t confirm your request. Check your details or call (346) 361-1038.';
       return;
     }
 

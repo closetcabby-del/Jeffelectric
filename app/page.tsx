@@ -85,7 +85,7 @@ export default function Home() {
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
         <div className="header-actions">
-          <a className="phone" href="tel:+13463984485"><span>Call now</span>(346) 398-4485</a>
+          <a className="phone" href="tel:+13463611038"><span>Call now</span>(346) 361-1038</a>
           <a className="button button-gold" href="#contact">Request an Estimate</a>
         </div>
       </header>
@@ -96,7 +96,7 @@ export default function Home() {
           <h1>Something wrong with your<br /><em>home’s electrical?</em></h1>
           <p className="hero-copy">You don’t have to diagnose it yourself. Tell Jeff Electric what you’re noticing, and we’ll help you understand the next step—clearly and without pressure.</p>
           <div className="hero-actions">
-            <a className="button button-gold button-large" href="tel:+13463984485">☎ Call Now</a>
+            <a className="button button-gold button-large" href="tel:+13463611038">☎ Call Now</a>
             <a className="button button-outline button-large" href="#contact">Request an Estimate <span>→</span></a>
           </div>
           <p className="coverage"><span>●</span> Residential electrical service across Southeast Houston</p>
@@ -155,7 +155,7 @@ export default function Home() {
             <div className="result-signal"><span />CALL JEFF ELECTRIC</div>
             <h3>{symptoms[selectedSymptom].title}</h3>
             <p>{symptoms[selectedSymptom].text}</p>
-            <a className="button button-gold result-button" href="tel:+13463984485">Call Jeff Electric</a>
+            <a className="button button-gold result-button" href="tel:+13463611038">Call Jeff Electric</a>
           </div>
         </div>
       </section>
@@ -171,7 +171,7 @@ export default function Home() {
           <li><span>03</span><div><b>EXPLAIN</b><strong>Understand the recommendation</strong><p>Your technician evaluates the issue and walks you through the findings in plain language.</p></div></li>
           <li><span>04</span><div><b>YOU DECIDE</b><strong>Choose how to proceed</strong><p>You understand the options before work moves forward. Questions are welcome.</p></div></li>
         </ol>
-        <div className="process-cta"><p>Ready for step one?</p><a className="button button-gold" href="tel:+13463984485">Call Now</a><a className="button button-outline" href="#contact">Request an Estimate</a></div>
+        <div className="process-cta"><p>Ready for step one?</p><a className="button button-gold" href="tel:+13463611038">Call Now</a><a className="button button-outline" href="#contact">Request an Estimate</a></div>
       </section>
 
       <section className="section services" id="services">
@@ -187,7 +187,7 @@ export default function Home() {
             </article>;
           })}
         </div>
-        <div className="service-assist"><span>NOT SURE?</span><p>Describe what’s happening in your own words. We’ll help identify the right starting point.</p><a href="tel:+13463984485">Call Jeff Electric →</a></div>
+        <div className="service-assist"><span>NOT SURE?</span><p>Describe what’s happening in your own words. We’ll help identify the right starting point.</p><a href="tel:+13463611038">Call Jeff Electric →</a></div>
       </section>
 
       <section className="financing-section" id="financing" aria-labelledby="financing-title">
@@ -239,7 +239,7 @@ export default function Home() {
           <p className="eyebrow"><span /> REQUEST AN ESTIMATE</p>
           <h2>Tell us what’s<br /><em>happening.</em></h2>
           <p>You do not need the right terminology. Share what you notice, what you want to add or what you’re unsure about. We’ll contact you to discuss the next step.</p>
-          <a className="contact-phone" href="tel:+13463984485"><small>Prefer to talk now?</small><strong>☎ (346) 398-4485</strong></a>
+          <a className="contact-phone" href="tel:+13463611038"><small>Prefer to talk now?</small><strong>☎ (346) 361-1038</strong></a>
           <p className="privacy">Your information is used only to respond to your service request.</p>
         </div>
         <div className="enquiry-panel">
@@ -251,12 +251,12 @@ export default function Home() {
       <footer>
         <a className="brand footer-brand" href="#top" aria-label="Jeff Electric home"><img src="/brand/jeff-electric-logo.png" alt="Jeff Electric — Wiring Tomorrow, Today" /></a>
         <div><strong>Service Area</strong><span>Southeast Houston</span></div>
-        <div><strong>Call Jeff Electric</strong><a href="tel:+13463984485">(346) 398-4485</a></div>
+        <div><strong>Call Jeff Electric</strong><a href="tel:+13463611038">(346) 361-1038</a></div>
         <div><strong>Quick Links</strong><a href="#services">Residential Services</a><a href="#contact">Request an Estimate</a></div>
         <p>© 2026 Jeff Electric. All rights reserved. TECL 39762.</p>
       </footer>
 
-      <div className="mobile-bar"><a href="tel:+13463984485">☎ Call Now</a><a href="#contact">Request Estimate</a></div>
+      <div className="mobile-bar"><a href="tel:+13463611038">☎ Call Now</a><a href="#contact">Request Estimate</a></div>
     </main>
   );
 }

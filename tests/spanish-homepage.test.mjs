@@ -51,7 +51,7 @@ test('Spanish local assets resolve and English-only service links are identified
 });
 
 test('both languages retain phone contact, hours and private language navigation', () => {
-  for (const html of [en, es]) assert.ok(html.includes('href="tel:+13463984485"'));
+  for (const html of [en, es]) assert.ok(html.includes('href="tel:+13463611038"'));
   assert.match(es, /8 a\. m\. a 7 p\. m\./);
   const code = read('language-switch.js');
   assert.doesNotMatch(code, /navigator.language|localStorage|sessionStorage/);

@@ -34,11 +34,7 @@ Analytics data.
 
 ## Website calls
 
-The permanent business number remains **(346) 398-4485** in source HTML and
-ordinary visits. For eligible Google Ads visitors, the versioned script requests
-a Google forwarding number using the existing 60-second conversion action.
-It replaces matching visible numbers and tel links only on a valid callback.
-Without a callback the permanent number remains. Phone clicks remain secondary.
+The public website displays **(346) 361-1038** during the phone migration. Dynamic Google Ads forwarding is temporarily disabled on public pages so the displayed number and dial links remain consistent. GA4 and Ads base tags remain enabled. Restore call forwarding only after confirming the permanent destination and conversion configuration.
 
 Run `node --test tests/website-call-tracking.test.mjs` before deployment.
 Verify the production site in Tag Assistant and reconcile a received call of

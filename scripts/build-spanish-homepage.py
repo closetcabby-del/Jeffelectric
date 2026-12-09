@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT = {
-'☎ Call (346) 398-4485': '☎ Llame al (346) 398-4485',
+'☎ Call (346) 361-1038': '☎ Llame al (346) 361-1038',
 'Standby Generator Installation': 'Instalación de generadores de respaldo',
 'Learn about Standby Generator Installation': 'Más información sobre la instalación de generadores de respaldo',
 'Plan residential standby power with an electrical-system assessment, automatic transfer switch work and a defined installation scope.': 'Planifique la instalación de un generador de respaldo para su hogar con una evaluación del sistema eléctrico, un interruptor de transferencia automática y un alcance de trabajo definido.',
@@ -124,7 +124,7 @@ DYNAMIC = {
 'Describe what you see, hear or experience in your own words. You do not need the technical answer before you call.': 'Describa lo que ve, escucha o nota con sus propias palabras. No necesita conocer la respuesta técnica antes de llamar.',
 'Request received.': 'Solicitud recibida.',
 'Thanks. Jeff Electric received your estimate request and will follow up using the contact information you provided. Prefer to talk now? Call ': 'Gracias. Jeff Electric recibió su solicitud de cotización y le contactará con los datos que proporcionó. ¿Prefiere hablar ahora? Llame al ',
-'Sorry, something went wrong sending your request. Please call Jeff Electric at (346) 398-4485.': 'Lo sentimos, no se pudo enviar su solicitud. Llame a Jeff Electric al (346) 398-4485.',
+'Sorry, something went wrong sending your request. Please call Jeff Electric at (346) 361-1038.': 'Lo sentimos, no se pudo enviar su solicitud. Llame a Jeff Electric al (346) 361-1038.',
 }
 MOTION = {
 'Meet Jeff': 'Conozca a Jeff', 'Full Jeff Electric featured video with sound': 'Video completo de Jeff Electric con sonido, en inglés', 'Play Jeff Electric featured video with sound': 'Reproducir el video de Jeff Electric con sonido, en inglés', 'Replay Jeff Electric featured video': 'Volver a reproducir el video de Jeff Electric', 'Watch again': 'Ver de nuevo', 'Follow Jeff Electric on social media': 'Siga a Jeff Electric en redes sociales', 'Follow Jeff': 'Siga a Jeff', 'Jeff Electric on Instagram': 'Jeff Electric en Instagram', 'Jeff Electric on Facebook': 'Jeff Electric en Facebook', 'Quick Links': 'Enlaces rápidos', 'Follow Us': 'Síganos',
@@ -271,7 +271,7 @@ def build():
     spanish = spanish.replace('hreflang="en" aria-current="page"', 'hreflang="en"').replace('href="/es/" lang="es" hreflang="es"', 'href="/es/" lang="es" hreflang="es" aria-current="page"')
     spanish = replace_strings(spanish, DYNAMIC)
     spanish = spanish.replace('src="/mobile-motion.js?v=5"', 'src="/es/mobile-motion.js?v=2"')
-    spanish = spanish.replace('<body>', '<body>\n    <noscript><style>.reveal,.motion-ready{opacity:1!important;transform:none!important}</style><p class="language-note">Active JavaScript para enviar una solicitud en línea o llame al <a href="tel:+13463984485">(346) 398-4485</a>.</p></noscript>')
+    spanish = spanish.replace('<body>', '<body>\n    <noscript><style>.reveal,.motion-ready{opacity:1!important;transform:none!important}</style><p class="language-note">Active JavaScript para enviar una solicitud en línea o llame al <a href="tel:+13463611038">(346) 361-1038</a>.</p></noscript>')
     motion = replace_strings((ROOT/'mobile-motion.js').read_text(), MOTION)
     motion = motion.replace("'./mobile-motion-legacy.js?v=5'", "'/es/mobile-motion-legacy.js?v=2'").replace('./public/', '/public/')
     motion = motion.replace('<h2 id="jeff-feature-title">Conozca a Jeff</h2>', '<h2 id="jeff-feature-title">Conozca a Jeff</h2><p class="language-note">Video en inglés.</p>')

@@ -65,7 +65,7 @@ test('no attribution, blocked tags, or invalid callback leave the working busine
   assert.equal(fixture(true).calls.length, 0);
 });
 
-test('every public static page with a phone has one call tracker and preserves GA4 and Ads tags', () => {
+test('every public static page with a phone disables dynamic forwarding and preserves GA4 and Ads tags', () => {
   const root = new URL('../', import.meta.url);
   const walk = path => readdirSync(new URL(path, root), { withFileTypes: true }).flatMap(e => {
     if (['.git', 'node_modules', 'public'].includes(e.name)) return [];
@@ -78,7 +78,7 @@ test('every public static page with a phone has one call tracker and preserves G
   assert.ok(pages.includes('send-photo/index.html'));
   for (const page of pages) {
     const html = readFileSync(new URL(page, root), 'utf8');
-    assert.equal((html.match(/src="\/website-call-tracking.js\?v=2"/g) || []).length, 1, page);
+    assert.equal((html.match(/src="\/website-call-tracking.js\?v=2"/g) || []).length, 0, page);
     assert.match(html, /gtag\('config', 'G-4BK4Q6NXD6'\)/);
     assert.match(html, /gtag\('config', 'AW-18475284552'\)/);
   }

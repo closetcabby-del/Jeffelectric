@@ -24,7 +24,7 @@ test('hero has real team image, verified credentials and working CTA destination
   assert.match(hero, /TECL 39762/);
   assert.match(hero, /Texas Electrical Contractor License/);
   assert.match(hero, /SOUTHEAST HOUSTON/);
-  assert.match(hero, /href="tel:\+13463984485"/);
+  assert.match(hero, /href="tel:\+13463611038"/);
   assert.match(hero, /href="#contact"/);
   assert.doesNotMatch(hero, /hero-slides|slide-controls/);
   assert.doesNotMatch(html, /setInterval\(.*showSlide/);
