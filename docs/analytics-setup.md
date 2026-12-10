@@ -34,7 +34,7 @@ Analytics data.
 
 ## Website calls
 
-The public website displays **(346) 361-1038** during the phone migration. Dynamic Google Ads forwarding is temporarily disabled on public pages so the displayed number and dial links remain consistent. GA4 and Ads base tags remain enabled. Restore call forwarding only after confirming the permanent destination and conversion configuration.
+The public website displays the permanent business number **(346) 398-4485**. Dynamic Google Ads forwarding is temporarily disabled on public pages so the displayed number and dial links remain consistent. GA4 and Ads base tags remain enabled. Keep dynamic forwarding disabled unless leadership explicitly approves a change after confirming the destination and conversion configuration.
 
 Run `node --test tests/website-call-tracking.test.mjs` before deployment.
 Verify the production site in Tag Assistant and reconcile a received call of

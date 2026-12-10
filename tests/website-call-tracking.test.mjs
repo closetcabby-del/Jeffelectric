@@ -79,6 +79,8 @@ test('every public static page with a phone disables dynamic forwarding and pres
   for (const page of pages) {
     const html = readFileSync(new URL(page, root), 'utf8');
     assert.equal((html.match(/src="\/website-call-tracking.js\?v=2"/g) || []).length, 0, page);
+    assert.ok(html.includes('tel:+13463984485'), page + ': permanent dial link');
+    assert.doesNotMatch(html, /361[ .-]?1038/, page + ': temporary phone number');
     assert.match(html, /gtag\('config', 'G-4BK4Q6NXD6'\)/);
     assert.match(html, /gtag\('config', 'AW-18475284552'\)/);
   }
