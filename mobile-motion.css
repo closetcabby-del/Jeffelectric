@@ -105,3 +105,10 @@ html,body{width:100%;max-width:100%;overflow-x:clip}@supports not (overflow:clip
  .enquiry-panel input,.enquiry-panel select{min-height:48px!important}
  .mobile-quick-form{width:100%;box-sizing:border-box}
 }
+
+@media(max-width:720px){
+ /* Long lists and the moved enquiry must never depend on intersection thresholds. */
+ .compact-services.reveal,.compact-services.motion-ready,.compact-services.reveal article,.mobile-quick-quote form.reveal{opacity:1!important;transform:none!important}
+}
+
+.services{background:#f4f1e9;color:#111}
