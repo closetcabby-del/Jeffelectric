@@ -86,3 +86,22 @@ html,body{width:100%;max-width:100%;overflow-x:clip}@supports not (overflow:clip
 .map-city-panel{right:16px;top:16px;width:min(238px,52%);padding:14px 15px;border:1px solid #f2b21a66;border-left:3px solid #f2b21a;background:#090c09e8;box-shadow:0 14px 34px #0007;backdrop-filter:blur(8px)}
 .map-city-panel small{font-size:7px}.map-city-panel strong{font-size:12px}.map-city-panel span{font-size:8px;line-height:1.45}
 @media(max-width:720px){.map-card{height:390px;margin:0 0 105px;border-width:5px}.coverage-zone{left:8%;top:14%;width:82%;height:63%}.map-city-panel{left:0;right:0;bottom:-94px;top:auto;width:100%;min-height:84px;padding:13px 14px}.map-legend{left:8px;right:8px;bottom:8px;padding:9px 10px}.map-legend strong{font-size:9px}.map-legend span{font-size:6px}.route-label{font-size:6px;padding:3px 5px}.place{font-size:7px;padding:4px 6px;min-height:26px}.place i{width:8px;height:8px;flex-basis:8px}.place-houston{left:3%;top:18%}.place-pasadena{right:3%;top:27%}.place-pearland{left:5%;top:57%}.place-friendswood{left:36%;bottom:19%}.place-clearlake{right:1%;top:55%}.place-webster{right:10%;bottom:12%}.map-pin{left:44%;top:38%;width:40px;height:40px}.map-label{display:none}}
+
+/* Readable service cards and enquiry fields on desktop and phones. */
+.compact-services article:hover h3,.compact-services article:focus-within h3{color:#fff}
+.compact-services article:focus-within{background:#111;color:#fff;box-shadow:inset 4px 0 0 var(--gold)}
+.compact-services article:hover p,.compact-services article:focus-within p{color:#d3d5ce}
+.compact-services article:hover>a,.compact-services article:focus-within>a{color:var(--gold)}
+.enquiry-panel form label,.enquiry-panel label{color:#e4e5df!important;font-size:12px!important;line-height:1.5;letter-spacing:.04em!important}
+.enquiry-panel input,.enquiry-panel select,.enquiry-panel textarea{font-size:16px!important;line-height:1.5!important;color:#fff!important;border-color:#777b70!important;min-width:0;max-width:100%}
+.enquiry-panel input::placeholder,.enquiry-panel textarea::placeholder{color:#bfc3b8!important;opacity:1}
+.enquiry-panel :is(input,select,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:720px){
+ .compact-services{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;gap:0!important}
+ .compact-services article{min-width:0!important;width:100%;min-height:180px!important;grid-template-columns:24px minmax(0,1fr) 34px;gap:12px;padding:24px 18px!important}
+ .compact-services h3{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+ .compact-services p{font-size:14px;line-height:1.55}
+ .enquiry-panel label{font-size:12px!important}
+ .enquiry-panel input,.enquiry-panel select{min-height:48px!important}
+ .mobile-quick-form{width:100%;box-sizing:border-box}
+}
