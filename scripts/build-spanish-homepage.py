@@ -67,6 +67,8 @@ TEXT = {
 'Troubleshooting & Repairs': 'Diagnóstico y reparaciones',
 'Flickering lights, dead outlets, tripping breakers or partial power? We find the cause and explain the safest next step.': '¿Luces que parpadean, contactos sin corriente, breakers que se disparan o cortes parciales? Identificamos la causa y explicamos el siguiente paso más seguro.',
 'Panel Repair & Replacement': 'Reparación y reemplazo de paneles',
+'Plan added electrical capacity for your home, with a service, meter and panel assessment.': 'Planifique una mayor capacidad eléctrica para su hogar con una evaluación del servicio, el medidor y el panel.',
+'Learn about 200-Amp Service Upgrades': 'Conozca la ampliación del servicio a 200 amperios',
 '200-Amp Service Upgrades': 'Ampliación del servicio a 200 amperios',
 'We evaluate overloaded, outdated or damaged panels and recommend repair or replacement based on your home’s actual needs.': 'Evaluamos paneles sobrecargados, antiguos o dañados y recomendamos repararlos o reemplazarlos según las necesidades reales de su hogar.',
 'Outlets, Switches & Lighting': 'Contactos, apagadores e iluminación',
