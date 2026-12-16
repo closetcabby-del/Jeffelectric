@@ -64,9 +64,9 @@ test('video follows reviews, mobile uses DOM order, and mobile estimate links fi
   assert.match(legacy, /location.hash==='#contact'/);
   assert.match(legacy, /quick.append\(form\)/);
   assert.match(legacy, /mobileBarQuote.textContent='Request Estimate'/);
-  assert.match(html, /mobile-motion\.css\?v=4/);
-  assert.match(html, /mobile-motion\.js\?v=5/);
-  assert.match(motion, /mobile-motion-legacy\.js\?v=5/);
+  assert.match(html, /mobile-motion\.css\?v=6/);
+  assert.match(html, /mobile-motion\.js\?v=6/);
+  assert.match(motion, /mobile-motion-legacy\.js\?v=6/);
 });
 
 test('all homepage JavaScript parses', () => {

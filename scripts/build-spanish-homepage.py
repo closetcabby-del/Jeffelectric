@@ -67,6 +67,8 @@ TEXT = {
 'Troubleshooting & Repairs': 'Diagnóstico y reparaciones',
 'Flickering lights, dead outlets, tripping breakers or partial power? We find the cause and explain the safest next step.': '¿Luces que parpadean, contactos sin corriente, breakers que se disparan o cortes parciales? Identificamos la causa y explicamos el siguiente paso más seguro.',
 'Panel Repair & Replacement': 'Reparación y reemplazo de paneles',
+'Plan added electrical capacity for your home, with a service, meter and panel assessment.': 'Planifique una mayor capacidad eléctrica para su hogar con una evaluación del servicio, el medidor y el panel.',
+'Learn about 200-Amp Service Upgrades': 'Conozca la ampliación del servicio a 200 amperios',
 '200-Amp Service Upgrades': 'Ampliación del servicio a 200 amperios',
 'We evaluate overloaded, outdated or damaged panels and recommend repair or replacement based on your home’s actual needs.': 'Evaluamos paneles sobrecargados, antiguos o dañados y recomendamos repararlos o reemplazarlos según las necesidades reales de su hogar.',
 'Outlets, Switches & Lighting': 'Contactos, apagadores e iluminación',
@@ -271,10 +273,10 @@ def build():
     spanish = spanish.replace('aria-label="Language"', 'aria-label="Idioma"')
     spanish = spanish.replace('hreflang="en" aria-current="page"', 'hreflang="en"').replace('href="/es/" lang="es" hreflang="es"', 'href="/es/" lang="es" hreflang="es" aria-current="page"')
     spanish = replace_strings(spanish, DYNAMIC)
-    spanish = spanish.replace('src="/mobile-motion.js?v=5"', 'src="/es/mobile-motion.js?v=2"')
+    spanish = spanish.replace('src="/mobile-motion.js?v=6"', 'src="/es/mobile-motion.js?v=3"')
     spanish = spanish.replace('<body>', '<body>\n    <noscript><style>.reveal,.motion-ready{opacity:1!important;transform:none!important}</style><p class="language-note">Active JavaScript para enviar una solicitud en línea o llame al <a href="tel:+13463984485">(346) 398-4485</a>.</p></noscript>')
     motion = replace_strings((ROOT/'mobile-motion.js').read_text(), MOTION)
-    motion = motion.replace("'./mobile-motion-legacy.js?v=5'", "'/es/mobile-motion-legacy.js?v=2'").replace('./public/', '/public/')
+    motion = motion.replace("'./mobile-motion-legacy.js?v=6'", "'/es/mobile-motion-legacy.js?v=3'").replace('./public/', '/public/')
     motion = motion.replace('<h2 id="jeff-feature-title">Conozca a Jeff</h2>', '<h2 id="jeff-feature-title">Conozca a Jeff</h2><p class="language-note">Video en inglés.</p>')
     legacy = replace_strings((ROOT/'mobile-motion-legacy.js').read_text(), LEGACY).replace('./public/', '/public/')
     legacy = legacy.replace("'aria-roledescription','carousel'", "'aria-roledescription','carrusel'")

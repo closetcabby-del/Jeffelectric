@@ -1,6 +1,6 @@
 (()=>{
   const legacy=document.createElement('script');
-  legacy.src='/es/mobile-motion-legacy.js?v=2';
+  legacy.src='/es/mobile-motion-legacy.js?v=3';
   legacy.defer=true;
   document.head.appendChild(legacy);
 
