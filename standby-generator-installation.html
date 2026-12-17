@@ -39,7 +39,7 @@ gtag('config', 'AW-18475284552');
 #generator-questionnaire noscript p{background:#fff6dc;padding:15px;border-radius:8px}
 @media(max-width:600px){#generator-questionnaire .grid{grid-template-columns:1fr}#generator-questionnaire fieldset{padding:16px}#generator-questionnaire .submit{padding:17px}}
 </style>
-<script src="/forminit-enquiry.js" defer></script>
+
 </head>
 <body>
 <header><a class="brand" href="/">JEFF ELECTRIC</a><a href="tel:+13463984485">Call (346) 398-4485</a></header>
@@ -121,35 +121,14 @@ gtag('config', 'AW-18475284552');
 <div class="wide"><label>Anything else you'd like us to know?<textarea data-question="Anything else you'd like us to know?" rows="3" maxlength="1500" placeholder="Questions, concerns or scheduling preferences"></textarea></label></div>
 </div></fieldset>
 <textarea name="fi-text-message" hidden aria-hidden="true" tabindex="-1"></textarea>
-<div class="submit"><h3>Ready to send?</h3><p>By submitting, you are asking Jeff Electric to contact you about this project. Your information is used to respond to your service request. This is a questionnaire, not a quote or commitment to install.</p><button type="submit" disabled>Send generator questionnaire</button><p class="status" data-form-status role="status" aria-live="polite"></p></div>
+<div class="submit"><h3>Ready to send?</h3><p>By submitting, you are asking Jeff Electric to contact you about this project. Your information is used to respond to your service request. This is a questionnaire, not a quote or commitment to install.</p><button type="submit" disabled>Send generator questionnaire</button><p class="status" data-form-status role="status" aria-live="polite">Loading questionnaire…</p></div>
 </form>
+<script src="/generator-intake.js?v=20261216"></script>
 <p><a href="/our-work.html">See Jeff Electric project photos</a> or <a href="/services.html">explore residential services</a>.</p>
 </div>
 </section>
 </main><footer>© Jeff Electric · Residential standby generator electrical installation · TECL-39762</footer>
 <!-- Customer messages connect directly to Jeff Electric’s Housecall Pro Inbox. -->
 <script id="housecall-pro-chat-bubble" src="https://chat.housecallpro.com/proChat.js" type="text/javascript" data-color="#F2B21A" data-organization="7a891804-381a-415b-8e0d-6263ee740454" defer></script>
-<script>
-(() => {
-  const form = document.querySelector('#generator-questionnaire form[data-forminit]');
-  const status = form.querySelector('[data-form-status]');
-  const button = form.querySelector('button[type="submit"]');
-  const message = form.elements.namedItem('fi-text-message');
-  const phone = form.elements.namedItem('fi-phone-phoneNumber');
-  const photos = form.querySelector('input[type="file"]');
-  function validPhone() {
-    const digits = phone.value.replace(/\D/g,'');
-    phone.setCustomValidity(digits.length === 10 || (digits.length === 11 && digits.startsWith('1')) ? '' : 'Enter a valid 10-digit US phone number.');
-  }
-  phone.addEventListener('input',validPhone);
-  form.addEventListener('submit', event => {
-    validPhone();
-    if (!form.reportValidity()) { event.preventDefault(); event.stopImmediatePropagation(); return; }
-    const lines = ['WHOLE-HOME GENERATOR QUESTIONNAIRE — Customer intake', 'Submitted from dedicated generator questionnaire.'];
-    for (const el of form.querySelectorAll('[data-question]')) if (el.value.trim()) lines.push(el.dataset.question + ': ' + el.value.trim());
-    message.value = lines.join('\n');
-  }, true);
-  window.addEventListener('load', () => {button.disabled = false;});
-})();
-</script>
+
 </body></html>
