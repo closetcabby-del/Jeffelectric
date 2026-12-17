@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><title>Home Generator Questionnaire | Jeff Electric</title><link rel="icon" href="/favicon.ico"><style>
 :root{color-scheme:light;--ink:#17212b;--muted:#516070;--gold:#f2b21a;--line:#d9e1e7;--navy:#14212d;--bg:#f4f6f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}header img{width:150px;max-width:44vw;height:auto;display:block}header a{color:white;font-weight:700;text-decoration:none;font-size:14px}main{max-width:850px;margin:auto;padding:28px 18px 44px}.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.10em;color:#795300;font-size:12px}h1{font-size:clamp(29px,5vw,42px);line-height:1.12;margin:10px 0}h2{font-size:21px;line-height:1.25;margin:0 0 5px}p{margin:8px 0 15px}.intro{color:var(--muted);max-width:660px}.note{padding:12px 15px;background:#fff6dc;border-left:4px solid var(--gold);border-radius:6px;margin:18px 0 22px;font-size:14px}fieldset{min-width:0;margin:0 0 15px;padding:20px;border:1px solid var(--line);border-radius:13px;background:white;box-shadow:0 2px 8px #15212d07}legend{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden}h2 span{color:#795300;margin-right:8px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.wide{grid-column:1/-1}label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:14px;min-width:0}input,select,textarea{width:100%;min-width:0;border:1px solid #b5c1ca;border-radius:7px;background:white;color:var(--ink);font:16px/1.35 system-ui,sans-serif;padding:11px 12px;min-height:46px}input:focus,select:focus,textarea:focus{outline:3px solid #f2b21a70;border-color:#8a5d00}textarea{resize:vertical}small{font-weight:400;color:var(--muted);font-size:13px}.optional{font-weight:400;color:var(--muted)}.photos{display:grid;gap:6px;margin:0 0 15px;padding-left:22px;font-size:15px}.submit{background:var(--navy);color:white;border-radius:13px;padding:22px}.submit p{font-size:14px;color:#dbe3e9}.submit button{width:100%;background:var(--gold);color:#16212b;border:0;border-radius:8px;font:800 17px system-ui,sans-serif;padding:15px;cursor:pointer}.submit button:disabled{opacity:.55;cursor:not-allowed}.status{font-size:14px;margin:12px 0 0;min-height:20px}.success{background:white;border:1px solid var(--line);border-radius:13px;padding:25px}.success h2{color:#1c6139}.success p{color:var(--muted)}footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 25px}a{color:#795300}noscript p{background:#fff6dc;padding:15px;border-radius:8px}@media(max-width:560px){.grid{grid-template-columns:1fr}fieldset{padding:17px}main{padding-top:22px}}
-</style><script src="/forminit-enquiry.js" defer></script></head>
+</style></head>
 <body><header><a href="/" aria-label="Jeff Electric home"><img src="/public/brand/jeff-electric-logo.png" alt="Jeff Electric — Wiring Tomorrow, Today"></a><a href="tel:+13463984485">(346) 398-4485</a></header>
 <main><div class="eyebrow">Residential standby power</div><h1>Let's plan your home generator.</h1><p class="intro">Tell us a little about your home and the equipment you want to keep running during an outage. Our team will use your answers to prepare for a site assessment.</p><div class="note"><strong>No technical knowledge needed.</strong> Answer what you know, skip anything you're unsure of, and share photos only if you can take them safely. Please allow about 5–10 minutes.</div>
 <noscript><p>This questionnaire requires JavaScript to submit. Please enable it or call <a href="tel:+13463984485">Jeff Electric</a>.</p></noscript>
@@ -67,28 +67,7 @@
 <div class="wide"><label>Anything else you'd like us to know?<textarea data-question="Anything else you'd like us to know?" rows="3" maxlength="1500" placeholder="Questions, concerns or scheduling preferences"></textarea></label></div>
 </div></fieldset>
 <textarea name="fi-text-message" hidden aria-hidden="true" tabindex="-1"></textarea>
-<div class="submit"><h2>Ready to send?</h2><p>By submitting, you are asking Jeff Electric to contact you about this project. Your information is used to respond to your service request. This is a questionnaire, not a quote or commitment to install.</p><button type="submit" disabled>Send generator questionnaire</button><p class="status" data-form-status role="status" aria-live="polite"></p></div>
-</form></main><footer>Jeff Electric · Texas Electrical Contractor License TECL-39762 · <a href="tel:+13463984485">(346) 398-4485</a></footer>
-<script>
-(() => {
-  const form = document.querySelector('form[data-forminit]');
-  const status = form.querySelector('[data-form-status]');
-  const button = form.querySelector('button[type="submit"]');
-  const message = form.elements.namedItem('fi-text-message');
-  const phone = form.elements.namedItem('fi-phone-phoneNumber');
-  const photos = form.querySelector('input[type="file"]');
-  function validPhone() {
-    const digits = phone.value.replace(/\D/g,'');
-    phone.setCustomValidity(digits.length === 10 || (digits.length === 11 && digits.startsWith('1')) ? '' : 'Enter a valid 10-digit US phone number.');
-  }
-  phone.addEventListener('input',validPhone);
-  form.addEventListener('submit', event => {
-    validPhone();
-    if (!form.reportValidity()) { event.preventDefault(); event.stopImmediatePropagation(); return; }
-    const lines = ['WHOLE-HOME GENERATOR QUESTIONNAIRE — Customer intake', 'Submitted from dedicated generator questionnaire.'];
-    for (const el of form.querySelectorAll('[data-question]')) if (el.value.trim()) lines.push(el.dataset.question + ': ' + el.value.trim());
-    message.value = lines.join('\n');
-  }, true);
-  window.addEventListener('load', () => {button.disabled = false;});
-})();
-</script></body></html>
+<div class="submit"><h2>Ready to send?</h2><p>By submitting, you are asking Jeff Electric to contact you about this project. Your information is used to respond to your service request. This is a questionnaire, not a quote or commitment to install.</p><button type="submit" disabled>Send generator questionnaire</button><p class="status" data-form-status role="status" aria-live="polite">Loading questionnaire…</p></div>
+</form>
+<script src="/generator-intake.js?v=20261216"></script></main><footer>Jeff Electric · Texas Electrical Contractor License TECL-39762 · <a href="tel:+13463984485">(346) 398-4485</a></footer>
+</body></html>
