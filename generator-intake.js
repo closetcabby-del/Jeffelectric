@@ -180,6 +180,8 @@
     if (!data.get(email.name)) data.delete(email.name);
     if (!data.get('fi-select-preferredLanguage')) data.delete('fi-select-preferredLanguage');
 
+    window.JeffLeadAttribution?.attach(data, form);
+
     pending = true;
     button.disabled = true;
     button.textContent = 'Sending questionnaire…';

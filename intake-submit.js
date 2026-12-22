@@ -1,6 +1,7 @@
 /* Jeff Electric: save intake before confirming receipt. No credentials in browser code. */
 window.JeffElectricIntake = {
  async submit(data, form) {
+  window.JeffLeadAttribution?.attach(data, form);
   const id=form.dataset.intakeRequestId||(form.dataset.intakeRequestId=crypto.randomUUID());
   const central=new FormData();for(const [key,value] of data.entries())central.append(key,value);
   central.set('request_id',id);central.set('source_page',location.pathname);
