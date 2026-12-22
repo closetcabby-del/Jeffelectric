@@ -72,6 +72,8 @@ TEXT = {
 '200-Amp Service Upgrades': 'Ampliación del servicio a 200 amperios',
 'We evaluate overloaded, outdated or damaged panels and recommend repair or replacement based on your home’s actual needs.': 'Evaluamos paneles sobrecargados, antiguos o dañados y recomendamos repararlos o reemplazarlos según las necesidades reales de su hogar.',
 'Outlets, Switches & Lighting': 'Contactos, apagadores e iluminación',
+'Home Electrical Inspections': 'Inspecciones eléctricas del hogar',
+'Learn about Outlets, Switches & Lighting': 'Más información sobre contactos, apagadores e iluminación',
 'Repair damaged devices, add convenient outlets, improve lighting and correct unsafe electrical connections.': 'Reparamos dispositivos dañados, agregamos contactos donde los necesita, mejoramos la iluminación y corregimos conexiones eléctricas inseguras.',
 'EV-Charger Installation': 'Instalación de cargadores para vehículos eléctricos',
 'Professional home-charger installation with a panel and circuit evaluation for safe, dependable charging.': 'Instalación profesional de cargadores en casa, con evaluación del panel y del circuito para una carga segura y confiable.',
