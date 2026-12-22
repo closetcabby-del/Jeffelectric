@@ -45,3 +45,19 @@ test('hosted enquiry navigation never transmits URL or campaign fields through t
  assert.deepEqual(result.inputs,[]);
  assert.deepEqual(result.events,[]);
 });
+
+test('new residential service pages are indexable, linked, and use the existing intake and analytics',()=>{
+ for(const file of ['outlets-switches-lighting.html','home-electrical-inspection.html']){
+  const page=read(file);
+  assert.ok(urls.some(url=>url.pathname==='/'+file),file);
+  assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page),file);
+  assert.ok(page.includes('href="/#contact"'),file);
+  assert.ok(page.includes('tel:+13463984485'),file);
+  assert.ok(page.includes('G-4BK4Q6NXD6') && page.includes('AW-18475284552') && page.includes('/lead-tracking.js'),file);
+  assert.ok(!/<form\b/i.test(page),file);
+  assert.ok(read('index.html').includes('./'+file) && read('services.html').includes('/'+file),file);
+  assert.ok(read('es/index.html').includes('href="/'+file+'" hreflang="en" data-english-target="true"'),file);
+ }
+ assert.ok(read('es/index.html').includes('Inspecciones eléctricas del hogar'));
+ assert.ok(read('es/index.html').includes('Más información sobre contactos, apagadores e iluminación (página en inglés)'));
+});
