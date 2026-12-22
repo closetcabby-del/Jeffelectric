@@ -37,6 +37,8 @@
     if (!photos.files.length) data.delete(photos.name);
     if (!data.get('fi-sender-email')) data.delete('fi-sender-email');
 
+    window.JeffLeadAttribution?.attach(data, form);
+
     pending = true;
     button.disabled = true;
     status.textContent = es ? 'Enviando solicitud…' : 'Sending your request…';
