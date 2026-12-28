@@ -51,7 +51,7 @@
     const total = selectedPhotos.reduce((sum, file) => sum + file.size, 0);
     photoStatus.textContent = !valid ? photos.validationMessage :
       selectedPhotos.length ? selectedPhotos.length + ' of 20 photos selected (' + (total / 1_000_000).toFixed(1) + ' MB).' +
-        (total > MAX_UPLOAD_BYTES ? ' Larger photos will be resized before sending.' : '') : 'No photos selected.';
+        (total > MAX_UPLOAD_BYTES ? ' Photos will be re-encoded and resized if needed before sending.' : '') : 'No photos selected.';
     photoList.replaceChildren();
     photoList.hidden = selectedPhotos.length === 0;
     selectedPhotos.forEach((file, index) => {
@@ -72,67 +72,17 @@
       photoList.append(row);
     });
   }
-  function loadImage(file) {
-    return new Promise((resolve, reject) => {
-      const image = new Image();
-      const url = URL.createObjectURL(file);
-      const cleanup = () => URL.revokeObjectURL(url);
-      image.onload = () => { cleanup(); resolve(image); };
-      image.onerror = () => { cleanup(); reject(new Error('Image could not be opened')); };
-      image.src = url;
-    });
-  }
-  async function resizePhoto(file, budget) {
-    if (file.size <= budget) return file;
-    const image = await loadImage(file);
-    const canvas = document.createElement('canvas');
-    try {
-      const context = canvas.getContext('2d');
-      if (!context || !image.naturalWidth || !image.naturalHeight) throw new Error('Image unavailable');
-      let maxSide = 2560;
-      let quality = 0.9;
-      for (let attempt = 0; attempt < 8; attempt++) {
-        const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
-        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-        context.fillStyle = '#fff';
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
-        if (blob && blob.size > 0 && blob.type === 'image/jpeg' && blob.size <= budget) {
-          return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', {type:'image/jpeg', lastModified:file.lastModified});
-        }
-        if (quality > 0.72) quality -= 0.09;
-        else { maxSide = Math.round(maxSide * 0.82); quality = 0.86; }
-      }
-      throw new Error('Unable to resize within upload budget');
-    } finally {
-      canvas.width = canvas.height = 0;
-    }
-  }
   async function preparePhotos(files) {
-    const total = files.reduce((sum, file) => sum + file.size, 0);
-    if (total <= MAX_UPLOAD_BYTES) return files;
-    // Preserve small originals; allocate the remaining bytes evenly to larger photos.
-    let budget = Math.floor(MAX_UPLOAD_BYTES / files.length);
-    const small = files.filter(file => file.size <= budget);
-    budget = Math.floor((MAX_UPLOAD_BYTES - small.reduce((sum, file) => sum + file.size, 0)) / (files.length - small.length));
-    const output = [];
-    for (let index = 0; index < files.length; index++) {
-      show('Preparing photo ' + (index + 1) + ' of ' + files.length + '…');
-      try { output.push(await resizePhoto(files[index], budget)); }
-      catch {
-        const error = new Error('We could not prepare photo "' + files[index].name + '". Remove it or choose a smaller JPG, PNG or WebP. Your answers and other photos are still here.');
-        error.name = 'PhotoPreparationError';
-        throw error;
-      }
-    }
-    if (output.reduce((sum, file) => sum + file.size, 0) > MAX_UPLOAD_BYTES) {
-      const error = new Error('Photos exceed the 20 MB upload limit after resizing. Remove a few photos and try again.');
+    if (!files.length) return [];
+    try {
+      if (typeof window.jePreparePrivatePhotos !== 'function') throw new Error('Photo privacy preparation unavailable');
+      return await window.jePreparePrivatePhotos(files, MAX_UPLOAD_BYTES, (i,n) =>
+        show('Preparing photo ' + i + ' of ' + n + '…'));
+    } catch (_) {
+      const error = new Error('We could not prepare one or more photos. Remove unreadable photos or choose smaller JPG, PNG or WebP files. Your answers are still here.');
       error.name = 'PhotoPreparationError';
       throw error;
     }
-    return output;
   }
 
   form.addEventListener('input', () => { if (!pending) validateContact(); });
@@ -168,6 +118,7 @@
     for (const el of form.querySelectorAll('[data-question]')) {
       if (el.value.trim()) lines.push(el.dataset.question + ': ' + el.value.trim());
     }
+    if (preferred.value === 'Text message') lines.push('Website contact: service-related SMS requested; notice v2026-12-27; no marketing consent.');
     message.value = lines.join('\n');
 
     const data = new FormData(form);

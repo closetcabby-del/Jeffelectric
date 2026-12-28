@@ -10,6 +10,7 @@
   const preferred = form.elements.namedItem('fi-select-preferredContact');
   const photos = form.querySelector('input[type="file"]');
   let pending = false;
+  button.disabled = false;
 
   if (email && preferred) {
     const updateContact = () => { email.required = preferred.value === 'Email'; };
@@ -34,7 +35,12 @@
     const digits = data.get('fi-phone-phoneNumber').replace(/\D/g, '');
     if (digits.length === 10) data.set('fi-phone-phoneNumber', '+1' + digits);
     else if (digits.length === 11 && digits.startsWith('1')) data.set('fi-phone-phoneNumber', '+' + digits);
-    if (!photos.files.length) data.delete(photos.name);
+    const selectedFiles = [...photos.files];
+    data.delete(photos.name);
+    if (preferred.value === 'Text message') {
+      const key = 'fi-text-message';
+      data.set(key, String(data.get(key) || '') + '\n[Website contact: service-related SMS requested; notice v2026-12-27; no marketing consent.]');
+    }
     if (!data.get('fi-sender-email')) data.delete('fi-sender-email');
 
     pending = true;
@@ -42,6 +48,13 @@
     status.textContent = es ? 'Enviando solicitud…' : 'Sending your request…';
     let receipt;
     try {
+      if (selectedFiles.length) {
+        if (typeof window.jePreparePrivatePhotos !== 'function') throw new Error('Photo privacy preparation unavailable');
+        const prepared = await window.jePreparePrivatePhotos(selectedFiles, 8 * 1024 * 1024, (i,n) => {
+          status.textContent = es ? 'Preparando foto ' + i + ' de ' + n + '…' : 'Preparing photo ' + i + ' of ' + n + '…';
+        });
+        for (const photo of prepared) data.append(photos.name, photo, photo.name);
+      }
       const response = await fetch(form.action, {
         method: 'POST', body: data, headers: { Accept: 'application/json' }, credentials: 'omit'
       });
@@ -54,8 +67,8 @@
       pending = false;
       button.disabled = false;
       status.textContent = es
-        ? 'No pudimos confirmar su solicitud. Revise sus datos o llame al (346) 398-4485.'
-        : 'We couldn’t confirm your request. Check your details or call (346) 398-4485.';
+        ? 'No pudimos confirmar su solicitud. Revise sus datos, quite las fotos que no se puedan leer o llame al (346) 398-4485.'
+        : 'We couldn’t confirm your request. Check your details, remove any unreadable photos, or call (346) 398-4485.';
       return;
     }
 
