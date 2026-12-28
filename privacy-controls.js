@@ -77,9 +77,9 @@
     panel.setAttribute('aria-labelledby','je-cookie-title');
     panel.hidden = !!saved;
     const copy = es ? {
-      title:'Sus preferencias de privacidad', desc:'Usamos tecnologías necesarias para que el sitio funcione. La medición de visitas y anuncios de Google es opcional. Puede rechazarla sin afectar las solicitudes de servicio.', privacy:'Política de privacidad', accept:'Permitir medición opcional', reject:'Rechazar todo lo opcional', custom:'Elegir preferencias', analytics:'Medición de visitas (Google Analytics)', ads:'Medición publicitaria (Google Ads)', save:'Guardar preferencias', saved:'Preferencias guardadas.', gpc:'Su navegador indica una preferencia global de privacidad; la medición publicitaria está desactivada.', close:'Cerrar preferencias'
+      title:'Preferencias de privacidad', desc:'La medición de visitas y anuncios de Google es opcional. Rechazarla no afecta sus solicitudes de servicio.', privacy:'Política de privacidad', accept:'Permitir', reject:'Rechazar', custom:'Personalizar', analytics:'Medición de visitas (Google Analytics)', ads:'Medición publicitaria (Google Ads)', save:'Guardar preferencias', saved:'Preferencias guardadas.', gpc:'Su navegador indica una preferencia global de privacidad; la medición publicitaria está desactivada.', close:'Cerrar preferencias'
     } : {
-      title:'Your privacy choices', desc:'We use necessary technologies to make the site work. Google website and advertising measurement is optional. You can decline it without affecting service requests.', privacy:'Privacy policy', accept:'Allow optional measurement', reject:'Reject optional measurement', custom:'Choose preferences', analytics:'Website measurement (Google Analytics)', ads:'Advertising measurement (Google Ads)', save:'Save preferences', saved:'Preferences saved.', gpc:'Your browser signals a Global Privacy Control preference; advertising measurement is off.', close:'Close preferences'
+      title:'Privacy choices', desc:'Google Analytics and ad measurement are optional. Declining won’t affect service requests.', privacy:'Privacy policy', accept:'Allow', reject:'Decline', custom:'Customize', analytics:'Website measurement (Google Analytics)', ads:'Advertising measurement (Google Ads)', save:'Save preferences', saved:'Preferences saved.', gpc:'Your browser signals a Global Privacy Control preference; advertising measurement is off.', close:'Close preferences'
     };
     const inner=document.createElement('div'); inner.className='je-cookie-inner';
     const header=document.createElement('div'); header.className='je-cookie-copy';
@@ -102,7 +102,7 @@
       storage.write(next);apply(next);status.textContent=copy.saved;dismiss();
     }
     function btn(text, handler, cls) {const b=document.createElement('button');b.type='button';b.textContent=text;if(cls)b.className=cls;b.addEventListener('click',handler);return b;}
-    actions.append(btn(copy.reject,()=>commit(false,false)),btn(copy.accept,()=>commit(true,true),'je-cookie-primary'));
+    actions.append(btn(copy.reject,()=>commit(false,false)),btn(copy.accept,()=>commit(true,true)));
     const customize=btn(copy.custom,()=>{options.hidden=!options.hidden; customize.setAttribute('aria-expanded',String(!options.hidden)); if(!options.hidden) analytics.focus();});
     customize.setAttribute('aria-controls',options.id);customize.setAttribute('aria-expanded','false');actions.append(customize);
     options.append(btn(copy.save,()=>commit(analytics.checked,ads.checked),'je-cookie-primary'),btn(copy.close,()=>{if(storage.read())dismiss();else{options.hidden=true;customize.setAttribute('aria-expanded','false');customize.focus();}}));
@@ -112,7 +112,7 @@
       trigger.hidden=false;trigger.addEventListener('click',()=>{
         focusReturn.node=trigger;analytics.checked=choice.analytics;ads.checked=choice.ads;
         panel.hidden=false;options.hidden=false;customize.setAttribute('aria-expanded','true');
-        panel.scrollIntoView({block:'start',behavior:'auto'});analytics.focus();
+        analytics.focus({preventScroll:true});
       });
     });
     // Existing Housecall Pro chat loads only when the visitor requests it.
