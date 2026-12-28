@@ -2,15 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-<!-- Google Analytics: Jeff Electric Website -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4BK4Q6NXD6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-4BK4Q6NXD6');
-gtag('config', 'AW-18475284552');
-</script>
+<!-- Privacy choices govern Google tag loading. -->
+<script src="/privacy-controls.js?v=20261227"></script>
 
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
@@ -30,7 +23,7 @@ gtag('config', 'AW-18475284552');
     <meta property="og:type" content="website" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://jeffelectric.online/#organization","name":"Jeff Electric","url":"https://jeffelectric.online/","telephone":"+1-346-398-4485","areaServed":["Pasadena TX","Pearland TX","Friendswood TX","Webster TX","Clear Lake TX","Southeast Houston TX","Southbelt, Houston TX","Sagemont, Houston TX"],"description":"Jeff Electric provides residential electrical troubleshooting and repairs, panel and service replacements, EV charger installation, whole-home surge protection, generator connections and standby generator electrical installation across Southeast Houston, Pasadena, Pearland, Friendswood, Webster and Clear Lake, Texas.","logo":"https://jeffelectric.online/public/brand/jeff-electric-logo.png","contactPoint":{"@type":"ContactPoint","telephone":"+1-346-398-4485","contactType":"customer service","url":"https://jeffelectric.online/#contact","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"19:00"}},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Texas Electrical Contractor License","identifier":"TECL-39762"}}</script>
     <script src="/lead-tracking.js" defer></script>
-    <script src="/forminit-enquiry.js" defer></script>
+    <script src="/forminit-enquiry.js?v=20261227" defer></script>
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -2304,8 +2297,10 @@ gtag('config', 'AW-18475284552');
       }
     </style>
     <link rel="stylesheet" href="./mobile-motion.css?v=6" />
+<link rel="stylesheet" href="/compliance.css?v=20261227">
+<script src="/photo-privacy.js?v=20261227"></script>
 </head>
-  <body>
+  <body><a class="je-skip-link" href="#je-main-content">Skip to main content</a>
     <main>
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Jeff Electric home"
@@ -2341,7 +2336,7 @@ gtag('config', 'AW-18475284552');
           <p class="eyebrow">
             <span></span> LOCAL RESIDENTIAL ELECTRICIANS · SOUTHEAST HOUSTON
           </p>
-          <h1>Residential electrician<br /><em>in Southeast Houston.</em></h1>
+          <h1 id="je-main-content" tabindex="-1">Residential electrician<br /><em>in Southeast Houston.</em></h1>
           <p class="hero-copy">
             You don’t have to diagnose it yourself. Tell Jeff Electric what
             you’re noticing, and we’ll help you understand the next step—clearly
@@ -2774,7 +2769,7 @@ gtag('config', 'AW-18475284552');
 
       <section class="financing-section" id="financing" aria-labelledby="financing-title">
         <p class="eyebrow dark"><span></span> FINANCING AVAILABLE</p>
-        <div class="financing-card"><div><h2 id="financing-title">Another option to consider.</h2><p>Financing is available for customers who would like to consider it as an option for their electrical project.</p></div><a class="button button-gold button-large" href="#contact">Request an Estimate</a></div>
+        <div class="financing-card"><div><h2 id="financing-title">Another option to consider.</h2><p>Financing options may be available through a provider, subject to credit approval, eligibility and the provider’s terms. Ask for details before committing.</p></div><a class="button button-gold button-large" href="#contact">Request an Estimate</a></div>
       </section>
       <section class="real-work" aria-labelledby="real-work-title">
         <div class="real-work-heading reveal">
@@ -2927,7 +2922,7 @@ gtag('config', 'AW-18475284552');
           >
           <p>Hours: 8 AM–7 PM daily.</p>
           <p class="privacy">
-            Your information is used only to respond to your service request.
+            We use request details to respond and administer your service. See our <a href="/privacy-policy.html">privacy policy</a>.
           </p>
         </div>
         <div class="enquiry-panel">
@@ -2936,7 +2931,7 @@ gtag('config', 'AW-18475284552');
           enctype="multipart/form-data"
           method="POST"
           action="https://forminit.com/f/pojgp0vhkve"
-        >
+        ><noscript><p>For secure photo submission, enable JavaScript or call (346) 398-4485.</p></noscript>
           <div class="form-row">
             <label
               >Full name<input
@@ -2964,7 +2959,7 @@ gtag('config', 'AW-18475284552');
             ><label
               >Preferred contact<select name="fi-select-preferredContact">
                 <option value="Phone call">Phone call</option>
-                <option value="Text message">Text message</option>
+                <option value="Text message">Text message (service only)</option>
                 <option value="Email">Email</option>
               </select></label
             >
@@ -3000,7 +2995,7 @@ gtag('config', 'AW-18475284552');
               type="file"
               name="fi-file-photo[]" multiple
               accept="image/jpeg,image/png,image/webp" /></label
-          ><button class="button button-gold button-large" type="submit">
+          ><div class="je-form-notice"><p>By submitting, you ask Jeff Electric LLC to respond about this service using your selected contact method. If you choose text message, you agree to service-related texts about your request, estimates or appointments; frequency varies and message and data rates may apply. Reply STOP to request no further texts, or call (346) 398-4485 for help. This is not consent to promotional messages; you may choose phone or email instead.</p><p>Photos are optional. Keep electrical covers closed and do not include documents, faces, access codes, financial or health information. We re-encode photos to remove embedded metadata before upload. Submission does not grant permission to use photos in marketing.</p><p>Read our <a href="/privacy-policy.html">privacy policy</a> and <a href="/terms-of-use.html#sms">messaging terms</a>.</p></div><button class="button button-gold button-large" type="submit" disabled>
             Request an Estimate <span>→</span>
           </button>
           <p role="status" aria-live="polite" data-form-status></p>
@@ -3045,7 +3040,7 @@ gtag('config', 'AW-18475284552');
           <a href="#contact">Request an Estimate</a>
         </div>
         <p>© 2026 Jeff Electric. All rights reserved. TECL 39762.</p>
-      </footer>
+      <section class="je-compliance" aria-label="Legal information"><p><strong>Jeff Electric LLC · Texas Electrical Contractor License · TECL 39762</strong></p><p><a href="tel:+13463984485">(346) 398-4485</a> · <a href="https://www.tdlr.texas.gov/LicenseSearch/">Verify Texas license</a></p><nav aria-label="Legal information"><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-of-use.html">Terms of use & SMS</a><a href="/accessibility.html">Accessibility</a><button type="button" class="je-cookie-settings" data-je-cookie-settings hidden>Privacy choices</button></nav></section></footer>
       <div class="mobile-bar">
         <a href="tel:+13463984485">☎ Call Now</a
         ><a href="#contact">Request Estimate</a>
